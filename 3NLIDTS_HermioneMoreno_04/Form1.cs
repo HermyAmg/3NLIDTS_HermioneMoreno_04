@@ -49,6 +49,7 @@ namespace _3NLIDTS_HermioneMoreno_04
                 $"Genero: {Genero}\r\n";
             MessageBox.Show(datos, "Valores Registrados", MessageBoxButtons.OK, MessageBoxIcon.Information);
             //version 1
+            //vr2
         }
     }
 }
