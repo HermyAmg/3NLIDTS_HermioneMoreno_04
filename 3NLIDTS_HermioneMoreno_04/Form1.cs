@@ -48,6 +48,7 @@ namespace _3NLIDTS_HermioneMoreno_04
                 $"Edad: { Edad}\r\nEstatura: { Estatura}\r\nTelefono: {Telefono}\r\n" +
                 $"Genero: {Genero}\r\n";
             MessageBox.Show(datos, "Valores Registrados", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //version 1
         }
     }
 }
