@@ -8,20 +8,44 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace _3NLIDTS_HermioneMoreno_04
 {
     public partial class Form1 : Form
+    {
+        string ConexionSQL = "Server=localhost;Port=3306;Database=registro;Uid=root;Pwd=1234;";
+
+        public Form1()
         {
-            public Form1()
+            InitializeComponent();
+            tbNombre.TextChanged += validarNombre;
+            tbApellido.TextChanged += validarApellido;
+            tbEdad.TextChanged += validarEdad;
+            tbEstatura.TextChanged += validarEstatura;
+            tbTelefono.Leave += validarTelefono;
+        }
+
+        private void InsertarRegistro(string nombre, string apellido, string telefono, decimal estatura, int edad, string genero)
+        {
+            using (MySqlConnection conn = new MySqlConnection(ConexionSQL))
             {
-                InitializeComponent();
-                tbNombre.TextChanged += validarNombre;
-                tbApellido.TextChanged += validarApellido;
-                tbEdad.TextChanged += validarEdad;
-                tbEstatura.TextChanged += validarEstatura;
-                tbTelefono.Leave += validarTelefono;
+                conn.Open();
+                string insertquery = "INSERT INTO registro (nombre, apellidos, telefono, estatura, edad, genero) VALUES (@nombre, @apellidos, @telefono, @estatura, @edad, @genero)";
+                using (MySqlCommand comando = new MySqlCommand(insertquery, conn))
+                {
+                    comando.Parameters.AddWithValue("@nombre", nombre);
+                    comando.Parameters.AddWithValue("@apellidos", apellido);
+                    comando.Parameters.AddWithValue("@telefono", telefono);
+                    comando.Parameters.AddWithValue("@estatura", estatura);
+                    comando.Parameters.AddWithValue("@edad", edad);
+                    comando.Parameters.AddWithValue("@genero", genero);
+                    comando.ExecuteNonQuery();
+                }
+                conn.Close();
             }
+        }
+        
 
             private bool esenterovalido(string valor)
             {
@@ -91,16 +115,18 @@ namespace _3NLIDTS_HermioneMoreno_04
             string genero = "";
             if (rbHombre.Checked)
             {
-                genero = "masculino";
+                genero = "M";
             }
             else if (rbMujer.Checked)
             {
-                genero = "femenino";
+                genero = "F";
             }
             else
             {
                 genero = "no seleccionado";
             }
+            InsertarRegistro(nombre, apellidos, telefono, Convert.ToDecimal(estatura), Convert.ToInt32(edad), genero);
+
             string datos = $"nombre:{nombre}\n Apellidos:{apellidos}\r\n telefono:{telefono}\r\n estatura:{estatura}\r\n edad:{edad}\r\n" +
                 $"genero: {genero}\r\n";
             MessageBox.Show(datos, "valores guardados", MessageBoxButtons.OK, MessageBoxIcon.Information);
